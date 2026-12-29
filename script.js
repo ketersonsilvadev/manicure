@@ -1,5 +1,5 @@
 // ===== CONFIGURAÇÃO: mude aqui =====
-const WHATSAPP = '5534993362894';            // DDI + DDD + número, só dígitos. Ex.: '55' + DDD + número
+const WHATSAPP = '5516994539621';            // DDI + DDD + número, só dígitos. Ex.: '55' + DDD + número
 const HORARIOS = ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
 const DIAS_FECHADOS = [0];      // 0 = domingo, 1 = segunda ... 6 = sábado
 
