@@ -1,0 +1,14 @@
+/* Mesma largura e respiro das outras seções do style.css */
+.gallery{max-width:1080px;margin:0 auto;padding:74px 24px}
+.gallery h2{font-size:37px;text-align:center;margin:0 0 30px}
+/* 3 colunas: com 9 fotos fecha um quadrado 3x3, sem sobrar nenhuma */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gallery-grid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+@media(max-width:460px){.gallery{padding:55px 14px}.gallery h2{font-size:31px}.gallery-grid{gap:6px}.gallery-grid img{border-radius:10px}}
+
+/* Foto da profissional: retrato 3:4, sem cortar o rosto */
+.about-photo{height:auto;aspect-ratio:3/4;width:100%;max-width:340px;margin:auto}
+.about-photo img{object-position:top}
+
+/* Cards de serviço: foto quadrada no lugar da faixa de 112px do style.css */
+.service img{height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center}

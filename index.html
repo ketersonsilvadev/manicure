@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f1ee">
+  <title>Ateliê Amora | Unhas & Beleza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="galeria.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="#" style="text-decoration:none;color:inherit"><span class="logo-icon">✿</span> Thais Nails</a>
+  <nav class="nav"><a href="#servicos">Serviços</a><a href="#galeria">Galeria</a><a href="#sobre">Sobre</a><a class="nav-cta" href="#agendar">Agendar horário</a></nav>
+</header>
+
+<section class="hero">
+  <div class="hero-copy">
+    <div class="kicker">Seu momento. Sua beleza.</div>
+    <h1>Pequenos cuidados,<br><em style="color:var(--rose)">grandes momentos.</em></h1>
+    <p>Um espaço feito para você relaxar, cuidar de si e sair com as unhas do jeitinho que ama. Escolha seu horário sem complicação.</p>
+    <div class="hero-actions"><button class="primary" onclick="document.getElementById('agendar').scrollIntoView({behavior:'smooth'})">Agendar meu horário&nbsp; →</button><span class="subnote">Atendimento com hora marcada</span></div>
+  </div>
+  <div class="hero-art">
+    <img src="fotos/maos-vermelhas.jpg.jpeg" alt="Duas mãos com unhas amendoadas em vermelho">
+    <div class="image-caption">Um carinho em cada detalhe ♡</div>
+  </div>
+</section>
+<div class="trust"><span><b>✧</b> Atendimento personalizado</span><span><b>♡</b> Um tempo para você</span><span><b>✿</b> Capricho em cada detalhe</span></div>
+
+<section class="section-wrap" id="agendar">
+  <div class="section-heading"><div class="kicker">Agendamento online</div><h2>Reserve seu momento</h2><p>É simples: escolha o serviço, o dia e o horário que combinam com você.</p></div>
+  <div class="booking-grid">
+    <div class="panel">
+      <div class="step" id="servicos">
+        <div class="step-title"><span class="step-no">1</span> Escolha seu serviço</div>
+        <div class="services" id="services">
+          <button class="service active" data-name="Manicure tradicional" data-price="30" data-duration="40 min"><img src="fotos/mao-vinho.jpg.jpeg" alt=""><div class="service-body"><div class="service-name">Manicure tradicional</div><div class="service-desc">Cuidado e esmaltação das mãos</div><div class="service-bottom"><span class="service-price">R$ 30</span><span class="duration">40 min</span></div></div></button>
+          <button class="service" data-name="Pedicure tradicional" data-price="35" data-duration="50 min"><img src="fotos/pe-francesinha.jpg" alt=""><div class="service-body"><div class="service-name">Pedicure tradicional</div><div class="service-desc">Cuidado e esmaltação dos pés</div><div class="service-bottom"><span class="service-price">R$ 35</span><span class="duration">50 min</span></div></div></button>
+          <button class="service" data-name="Mão + Pé" data-price="60" data-duration="1h20"><img src="fotos/pe-vermelho-flor.jpg.jpeg" alt=""><div class="service-body"><div class="service-name">Mão + Pé</div><div class="service-desc">Seu cuidado completo</div><div class="service-bottom"><span class="service-price">R$ 60</span><span class="duration">1h20</span></div></div></button>
+          <button class="service" data-name="Esmaltação em gel" data-price="55" data-duration="1h"><img src="fotos/mao-vermelha-carro.jpg.jpeg" alt=""><div class="service-body"><div class="service-name">Esmaltação em gel</div><div class="service-desc">Brilho e durabilidade</div><div class="service-bottom"><span class="service-price">R$ 55</span><span class="duration">1h</span></div></div></button>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-title"><span class="step-no">2</span> Escolha o dia</div>
+        <div class="date-head"><button class="month-nav" id="prevMonth" aria-label="Mês anterior">‹</button><div class="month-label" id="monthLabel"></div><button class="month-nav" id="nextMonth" aria-label="Próximo mês">›</button></div>
+        <div class="calendar" id="calendar"></div>
+      </div>
+      <div class="step">
+        <div class="step-title"><span class="step-no">3</span> Escolha o horário</div>
+        <div class="times" id="times"></div>
+      </div>
+      <div class="step">
+        <div class="step-title"><span class="step-no">4</span> Seus dados</div>
+        <div class="fields">
+          <div class="field"><label for="clientName">Nome completo</label><input id="clientName" type="text" placeholder="Seu nome"></div>
+          <div class="field"><label for="clientPhone">WhatsApp</label><input id="clientPhone" type="tel" placeholder="(34) 99999-9999"></div>
+        </div>
+      </div>
+    </div>
+    <aside class="summary">
+      <div class="summary-top"><h3>Seu agendamento</h3><span class="summary-flower">✿</span></div>
+      <p>Confira os detalhes do seu momento.</p>
+      <div class="sumline"><span>Serviço</span><strong id="sumService">Manicure tradicional</strong></div>
+      <div class="sumline"><span>Duração</span><strong id="sumDuration">40 min</strong></div>
+      <div class="sumline"><span>Data</span><strong id="sumDate">Escolha um dia</strong></div>
+      <div class="sumline"><span>Horário</span><strong id="sumTime">Escolha um horário</strong></div>
+      <div class="sum-total"><span>Valor</span><strong id="sumPrice">R$ 30,00</strong></div>
+      <button class="confirm" id="confirm">Solicitar agendamento&nbsp; →</button>
+      <p class="fineprint">Seu pedido será enviado pelo WhatsApp. O horário só estará confirmado após o retorno meu.</p>
+      <div class="feedback" id="feedback"></div>
+    </aside>
+  </div>
+</section>
+
+<section class="gallery" id="galeria">
+  <h2>Galeria</h2>
+  <div class="gallery-grid">
+    <img src="fotos/maos-vermelhas.jpg.jpeg" loading="lazy" alt="Mãos com esmalte vermelho">
+    <img src="fotos/pe-vermelho-flor.jpg.jpeg" loading="lazy" alt="Pés em vermelho com flor decorada">
+    <img src="fotos/pe-lilas.jpg" loading="lazy" alt="Pés em lilás com francesinha">
+    <img src="fotos/pe-branco-flor.jpg.jpeg" loading="lazy" alt="Pés em tom claro com flores brancas">
+    <img src="fotos/mao-vermelha-carro.jpg.jpeg" loading="lazy" alt="Unhas amendoadas vermelhas">
+    <img src="fotos/pe-vermelho-margaridas.jpg.jpeg" loading="lazy" alt="Pés em vermelho com margaridas">
+    <img src="fotos/pe-francesinha.jpg" loading="lazy" alt="Pés com francesinha rosa">
+    <img src="fotos/pe-branco-dourado.jpg.jpeg" loading="lazy" alt="Pés em branco com ramos dourados">
+    <img src="fotos/mao-vinho.jpg.jpeg" loading="lazy" alt="Mão com esmalte vinho ao lado do frasco">
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="about-inner">
+    <div class="about-photo"><img src="fotos/profissional.webp.png" alt="Profissional da Thais sorrindo"></div>
+    <div class="about-copy"><div class="kicker">Um espaço para você</div><h2>Beleza nos detalhes.<br><em style="color:var(--rose)">Cuidado em cada toque.</em></h2><p>Na Thais Nails, cada atendimento é pensado para que você se sinta bem cuidada. Nosso objetivo é oferecer um momento leve, acolhedor e cheio de carinho — porque você merece esse tempo.</p><div class="features"><span>✧ Atendimento acolhedor</span><span>✧ Horário reservado</span><span>✧ Muito capricho</span></div></div>
+  </div>
+</section>
+<footer class="footer"><div class="logo"><span class="logo-icon">✿</span> Thais Nails</div><p>Seu momento de cuidado começa aqui. ♡</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>
