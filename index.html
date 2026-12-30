@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f8f1ee">
-  <title>Ateliê Amora | Unhas & Beleza</title>
+  <title>Thais Nails | Unhas & Beleza</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -38,9 +38,9 @@
       <div class="step" id="servicos">
         <div class="step-title"><span class="step-no">1</span> Escolha seu serviço</div>
         <div class="services" id="services">
-          <button class="service active" data-name="Manicure tradicional" data-price="30" data-duration="40 min"><img src="fotos/mao-vinho.jpg.jpeg" alt=""><div class="service-body"><div class="service-name">Mão</div><div class="service-desc">Cuidado e esmaltação das mãos</div><div class="service-bottom"><span class="service-price">R$ 35</span><span class="duration">40 min</span></div></div></button>
-          <button class="service" data-name="Pedicure tradicional" data-price="35" data-duration="50 min"><img src="fotos/pe-francesinha.jpg" alt=""><div class="service-body"><div class="service-name">Pé</div><div class="service-desc">Cuidado e esmaltação dos pés</div><div class="service-bottom"><span class="service-price">R$ 35</span><span class="duration">50 min</span></div></div></button>
-          <button class="service" data-name="Mão + Pé" data-price="60" data-duration="1h20"><img src="fotos/pe-vermelho-flor.jpg.jpeg" alt=""><div class="service-body"><div class="service-name">Mão + Pé</div><div class="service-desc">Seu cuidado completo</div><div class="service-bottom"><span class="service-price">R$ 70</span><span class="duration">1h20</span></div></div></button>
+          <button class="service active" data-name="Mão" data-price="35" data-duration="40 min"><img src="fotos/mao-vinho.jpg.jpeg" alt=""><div class="service-body"><div class="service-name">Mão</div><div class="service-desc">Cuidado e esmaltação das mãos</div><div class="service-bottom"><span class="service-price">R$ 35</span><span class="duration">40 min</span></div></div></button>
+          <button class="service" data-name="Pé" data-price="35" data-duration="50 min"><img src="fotos/pe-francesinha.jpg" alt=""><div class="service-body"><div class="service-name">Pé</div><div class="service-desc">Cuidado e esmaltação dos pés</div><div class="service-bottom"><span class="service-price">R$ 35</span><span class="duration">50 min</span></div></div></button>
+          <button class="service" data-name="Atendimento a domicílio" data-price="80" data-duration="A combinar"><img src="fotos/mao-vermelha-carro.jpg.jpeg" alt=""><div class="service-body"><div class="service-name">Atendimento a domicílio</div><div class="service-desc">Mão e pé no conforto da sua casa</div><div class="service-bottom"><span class="service-price">R$ 80</span><span class="duration">A combinar</span></div></div></button>
         </div>
       </div>
       <div class="step">
@@ -57,19 +57,20 @@
         <div class="fields">
           <div class="field"><label for="clientName">Nome completo</label><input id="clientName" type="text" placeholder="Seu nome"></div>
           <div class="field"><label for="clientPhone">WhatsApp</label><input id="clientPhone" type="tel" placeholder="(34) 99999-9999"></div>
+          <div class="field" id="addressField" style="grid-column:1/-1" hidden><label for="clientAddress">Endereço completo</label><input id="clientAddress" type="text" placeholder="Rua, número, bairro e cidade"></div>
         </div>
       </div>
     </div>
     <aside class="summary">
       <div class="summary-top"><h3>Seu agendamento</h3><span class="summary-flower">✿</span></div>
       <p>Confira os detalhes do seu momento.</p>
-      <div class="sumline"><span>Serviço</span><strong id="sumService">Manicure tradicional</strong></div>
+      <div class="sumline"><span>Serviço</span><strong id="sumService">Mão</strong></div>
       <div class="sumline"><span>Duração</span><strong id="sumDuration">40 min</strong></div>
       <div class="sumline"><span>Data</span><strong id="sumDate">Escolha um dia</strong></div>
       <div class="sumline"><span>Horário</span><strong id="sumTime">Escolha um horário</strong></div>
-      <div class="sum-total"><span>Valor</span><strong id="sumPrice">R$ 30,00</strong></div>
+      <div class="sum-total"><span>Valor</span><strong id="sumPrice">R$ 35,00</strong></div>
       <button class="confirm" id="confirm">Solicitar agendamento&nbsp; →</button>
-      <p class="fineprint">Seu pedido será enviado pelo WhatsApp. O horário só estará confirmado após o retorno meu.</p>
+      <p class="fineprint">Seu pedido será enviado pelo WhatsApp. O horário só estará confirmado após o meu retorno.</p>
       <div class="feedback" id="feedback"></div>
     </aside>
   </div>

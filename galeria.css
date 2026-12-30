@@ -12,3 +12,21 @@
 
 /* Cards de serviço: foto quadrada no lugar da faixa de 112px do style.css */
 .service img{height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center}
+
+/* ===== Agendamento no celular ===== */
+@media (max-width:780px){
+  /* resumo vai para o final: primeiro escolhe, depois confere */
+  .summary{grid-row:auto}
+  /* um serviço por linha: foto à esquerda, texto à direita */
+  .services{grid-template-columns:1fr}
+  .service{display:grid;grid-template-columns:104px 1fr;align-items:center;position:relative}
+  .service img{width:104px;height:104px}
+  /* selo no serviço escolhido */
+  .service.active::after{content:"✓";position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--rose2);color:#fff;display:grid;place-items:center;font-size:14px}
+  /* áreas de toque maiores */
+  .day{height:44px;font-size:15px}
+  .time{padding:14px 4px;font-size:15px}
+  .month-nav{width:44px;height:44px;font-size:20px}
+  /* 16px evita o zoom automático do iPhone ao digitar */
+  .field input{font-size:16px}
+}

@@ -1,5 +1,5 @@
 // ===== CONFIGURAÇÃO: mude aqui =====
-const WHATSAPP = '5516994539621';            // DDI + DDD + número, só dígitos. Ex.: '55' + DDD + número
+const WHATSAPP = '';            // DDI + DDD + número, só dígitos. Ex.: '55' + DDD + número
 const HORARIOS = ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
 const DIAS_FECHADOS = [0];      // 0 = domingo, 1 = segunda ... 6 = sábado
 
@@ -13,9 +13,13 @@ let servico = document.querySelector('.service.active');
 let data = null;
 let hora = null;
 
+// Só o atendimento a domicílio pede endereço
+const emCasa = () => servico.dataset.name.includes('domicílio');
+
 // ===== Resumo lateral =====
 function atualizarResumo() {
   const { name, price, duration } = servico.dataset; // lê os data-* do botão
+  $('addressField').hidden = !emCasa(); // mostra ou esconde o campo
   $('sumService').textContent = name;
   $('sumDuration').textContent = duration;
   $('sumPrice').textContent = Number(price).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -126,6 +130,8 @@ $('confirm').addEventListener('click', () => {
   if (jaPassou(data, hora)) return avisar('Esse horário já passou. Escolha outro.');
   if (!nome) return avisar('Digite seu nome.');
   if (telefone.length < 10) return avisar('Digite o WhatsApp com DDD.');
+  const endereco = $('clientAddress').value.trim();
+  if (emCasa() && !endereco) return avisar('Digite o endereço para o atendimento.');
   if (!WHATSAPP) return avisar('Falta colocar o número do Ateliê no script.js.');
 
   const mensagem = `Olá! Quero agendar:
@@ -134,7 +140,7 @@ Data: ${$('sumDate').textContent}
 Horário: ${hora}
 Valor: ${$('sumPrice').textContent}
 Nome: ${nome}
-WhatsApp: ${telefone}`;
+WhatsApp: ${telefone}${emCasa() ? '\nEndereço: ' + endereco : ''}`;
 
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem)}`, '_blank');
   avisar('Abrindo o WhatsApp. Envie a mensagem para concluir o pedido.', true);
