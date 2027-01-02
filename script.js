@@ -130,8 +130,10 @@ $('confirm').addEventListener('click', () => {
   if (jaPassou(data, hora)) return avisar('Esse horário já passou. Escolha outro.');
   if (!nome) return avisar('Digite seu nome.');
   if (telefone.length < 10) return avisar('Digite o WhatsApp com DDD.');
-  const endereco = $('clientAddress').value.trim();
-  if (emCasa() && !endereco) return avisar('Digite o endereço para o atendimento.');
+  const rua = $('clientStreet').value.trim();
+  const numero = $('clientNumber').value.trim();
+  const bairro = $('clientDistrict').value.trim();
+  if (emCasa() && (!rua || !numero || !bairro)) return avisar('Preencha rua, número e bairro.');
   if (!WHATSAPP) return avisar('Falta colocar o número do Ateliê no script.js.');
 
   const mensagem = `Olá! Quero agendar:
@@ -140,7 +142,7 @@ Data: ${$('sumDate').textContent}
 Horário: ${hora}
 Valor: ${$('sumPrice').textContent}
 Nome: ${nome}
-WhatsApp: ${telefone}${emCasa() ? '\nEndereço: ' + endereco : ''}`;
+WhatsApp: ${telefone}${emCasa() ? `\nRua: ${rua}\nNúmero: ${numero}\nBairro: ${bairro}` : ''}`;
 
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem)}`, '_blank');
   avisar('Abrindo o WhatsApp. Envie a mensagem para concluir o pedido.', true);

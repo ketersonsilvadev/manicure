@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
-  <link rel="stylesheet" href="galeria.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="galeria.css?v=5">
 </head>
 <body>
 <header class="topbar">
@@ -58,7 +58,13 @@
         <div class="fields">
           <div class="field"><label for="clientName">Nome completo</label><input id="clientName" type="text" placeholder="Seu nome"></div>
           <div class="field"><label for="clientPhone">WhatsApp</label><input id="clientPhone" type="tel" placeholder="(34) 99999-9999"></div>
-          <div class="field" id="addressField" style="grid-column:1/-1" hidden><label for="clientAddress">Endereço completo</label><input id="clientAddress" type="text" placeholder="Rua, número, bairro e cidade"></div>
+          <div id="addressField" style="grid-column:1/-1" hidden>
+            <div class="fields">
+              <div class="field" style="grid-column:1/-1"><label for="clientStreet">Rua</label><input id="clientStreet" type="text" placeholder="Nome da rua"></div>
+              <div class="field"><label for="clientNumber">Número</label><input id="clientNumber" type="text" placeholder="Ex.: 123"></div>
+              <div class="field"><label for="clientDistrict">Bairro</label><input id="clientDistrict" type="text" placeholder="Seu bairro"></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -99,6 +105,6 @@
   </div>
 </section>
 <footer class="footer"><div class="logo"><span class="logo-icon">✿</span> Thais Nails</div><p>Seu momento de cuidado começa aqui. ♡</p></footer>
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
